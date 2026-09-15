@@ -1,0 +1,40 @@
+{
+  "id": "/yumbook-app/",
+  "name": "YumBook",
+  "short_name": "YumBook",
+  "description": "Das digitale Familienkochbuch von Familie Kloos.",
+  "lang": "de-DE",
+  "start_url": "/yumbook-app/",
+  "scope": "/yumbook-app/",
+  "display": "standalone",
+  "background_color": "#F8F4EB",
+  "theme_color": "#F8F4EB",
+  "orientation": "any",
+  "prefer_related_applications": false,
+  "icons": [
+    {
+      "src": "./icons/yumbook-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/yumbook-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/yumbook-maskable-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "./icons/yumbook-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

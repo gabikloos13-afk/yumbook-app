@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#F8F4EB">
+  <meta name="description" content="YumBook – das digitale Familienkochbuch von Familie Kloos.">
+
+  <title>YumBook</title>
+
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" type="image/png" sizes="32x32" href="./icons/yumbook-32.png">
+  <link rel="icon" type="image/png" sizes="64x64" href="./icons/yumbook-64.png">
+  <link rel="apple-touch-icon" sizes="192x192" href="./icons/yumbook-192.png">
+
+  <style>
+    :root {
+      --cream: #F8F4EB;
+      --ink: #344332;
+      --sage: #AAB39B;
+      --line: rgba(52, 67, 50, 0.14);
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      margin: 0;
+      background: var(--cream);
+    }
+
+    body {
+      overflow: hidden;
+      font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    .app-shell {
+      position: fixed;
+      inset: 0;
+      display: grid;
+      background: var(--cream);
+    }
+
+    .loading {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+      color: var(--ink);
+      text-align: center;
+    }
+
+    .loading img {
+      width: 112px;
+      height: 112px;
+      margin-bottom: 14px;
+      border-radius: 24px;
+      box-shadow: 0 10px 28px rgba(52, 67, 50, 0.10);
+    }
+
+    .loading strong {
+      display: block;
+      font-size: 1.1rem;
+    }
+
+    .loading span {
+      display: block;
+      margin-top: 5px;
+      opacity: .68;
+      font-size: .86rem;
+    }
+
+    iframe {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      height: 100%;
+      border: 0;
+      background: var(--cream);
+    }
+  </style>
+</head>
+
+<body>
+  <main class="app-shell">
+    <div class="loading" aria-hidden="true">
+      <div>
+        <img src="./icons/yumbook-192.png" alt="">
+        <strong>YumBook</strong>
+        <span>Familienkochbuch wird geöffnet …</span>
+      </div>
+    </div>
+
+    <iframe
+      src="https://script.google.com/macros/s/AKfycbyw9I0LzMOHqExAZO3JyYZChuv3ysHMjP8yYmmhg51eX_Hb6fq3dL__jW3Byq5LaiPL/exec"
+      title="YumBook"
+      allow="clipboard-read; clipboard-write"
+      referrerpolicy="strict-origin-when-cross-origin">
+    </iframe>
+  </main>
+
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').catch(() => {
+          // Die App funktioniert auch ohne Service Worker.
+        });
+      });
+    }
+  </script>
+</body>
+</html>
