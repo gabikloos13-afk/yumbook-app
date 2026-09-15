@@ -1,8 +1,10 @@
-const CACHE = 'yumbook-pwa-v2';
+const CACHE = 'yumbook-pwa-v3-child';
 const SHELL = [
   './',
   './index.html',
+  './child.html',
   './manifest.webmanifest',
+  './manifest-child.webmanifest',
   './offline.html',
   './icons/yumbook-32.png',
   './icons/yumbook-64.png',
@@ -27,10 +29,10 @@ self.addEventListener('activate', event => {
 });
 
 self.addEventListener('fetch', event => {
-  const requestUrl = new URL(event.request.url);
+  const url = new URL(event.request.url);
 
-  // Nur die GitHub-Pages-Hülle cachen. Apps Script bleibt immer online/frisch.
-  if (requestUrl.origin !== self.location.origin) return;
+  // Google/Apps Script niemals cachen oder verändern.
+  if (url.origin !== self.location.origin) return;
 
   event.respondWith(
     fetch(event.request)

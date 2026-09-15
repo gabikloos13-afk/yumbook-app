@@ -1,0 +1,39 @@
+{
+  "id": "/yumbook-app/child",
+  "name": "YumBook",
+  "short_name": "YumBook",
+  "description": "YumBook Kindermodus – Familienrezepte ohne Google-Anmeldung.",
+  "lang": "de-DE",
+  "start_url": "./child.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#F8F4EB",
+  "theme_color": "#F8F4EB",
+  "orientation": "any",
+  "icons": [
+    {
+      "src": "./icons/yumbook-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/yumbook-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/yumbook-maskable-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "./icons/yumbook-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

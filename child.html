@@ -1,0 +1,498 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#F8F4EB">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="YumBook">
+  <meta name="description" content="YumBook Kindermodus – Familienrezepte ohne Google-Anmeldung.">
+  <title>YumBook</title>
+
+  <link rel="manifest" href="./manifest-child.webmanifest">
+  <link rel="icon" type="image/png" sizes="32x32" href="./icons/yumbook-32.png">
+  <link rel="apple-touch-icon" sizes="192x192" href="./icons/yumbook-192.png">
+
+  <style>
+    :root {
+      --cream:#FAFAF7;
+      --terra:#D4704A;
+      --terra-dark:#A75132;
+      --sage:#7A9E7E;
+      --sage-dark:#567D5B;
+      --ink:#2C2C2C;
+      --muted:#6F716D;
+      --line:#E8E4DB;
+      --paper:#FFFFFF;
+      --shadow:0 10px 26px rgba(44,44,44,.08);
+      --radius:18px;
+    }
+    *{box-sizing:border-box}
+    html{background:var(--cream)}
+    body{margin:0;min-height:100vh;color:var(--ink);background:var(--cream);font-family:Inter,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+    button,input{font:inherit}
+    button{cursor:pointer}
+    .site-header{position:sticky;top:0;z-index:10;border-bottom:1px solid var(--line);background:rgba(250,250,247,.96);backdrop-filter:blur(12px)}
+    .header-inner,.page-shell{width:min(1180px,calc(100% - 32px));margin:0 auto}
+    .header-inner{display:flex;align-items:center;gap:12px;min-height:68px}
+    .brand{display:inline-flex;align-items:center;gap:9px;border:0;background:transparent;color:var(--ink);font-family:Georgia,"Times New Roman",serif;font-size:1.45rem}
+    .brand img{width:40px;height:40px;border-radius:12px}
+    .nav{display:flex;gap:6px;margin-left:auto}
+    .nav button,.button{min-height:40px;padding:0 12px;border:1px solid var(--line);border-radius:11px;background:#fff;color:var(--ink);font-weight:700}
+    .nav button.is-active,.button-primary{border-color:var(--terra);background:var(--terra);color:#fff}
+    .button-secondary{border-color:rgba(122,158,126,.45);background:rgba(122,158,126,.08);color:var(--sage-dark)}
+    .page-shell{padding:28px 0 52px}
+    .hero{display:flex;justify-content:space-between;gap:20px;align-items:end;margin-bottom:24px}
+    .eyebrow{margin:0 0 6px;color:var(--sage-dark);font-size:.76rem;font-weight:800;letter-spacing:.09em;text-transform:uppercase}
+    h1,h2,h3{font-family:Georgia,"Times New Roman",serif;letter-spacing:-.03em}
+    h1{margin:0 0 7px;font-size:clamp(2rem,7vw,3.1rem);line-height:1}
+    h2{margin:0 0 8px}
+    p{line-height:1.5}
+    .muted{color:var(--muted)}
+    .toolbar{display:grid;gap:11px;margin-bottom:22px}
+    .search{width:100%;min-height:50px;padding:0 14px;border:1px solid var(--line);border-radius:14px;background:#fff;font-size:16px}
+    .filters{display:flex;gap:8px;overflow-x:auto;padding-bottom:2px}
+    .filter{min-height:38px;padding:0 12px;border:1px solid var(--line);border-radius:999px;background:#fff;white-space:nowrap}
+    .filter.is-active{border-color:var(--terra);background:var(--terra);color:#fff}
+    .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+    .card{overflow:hidden;border:1px solid var(--line);border-radius:var(--radius);background:#fff;box-shadow:var(--shadow)}
+    .card-btn{display:block;width:100%;padding:0;border:0;background:transparent;color:inherit;text-align:left}
+    .image{position:relative;display:grid;place-items:center;width:100%;aspect-ratio:16/10;overflow:hidden;background:linear-gradient(135deg,rgba(122,158,126,.35),rgba(212,112,74,.28)),#F5F0E8;font-size:3rem}
+    .image img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+    .content{padding:15px}
+    .meta{display:flex;flex-wrap:wrap;gap:7px}
+    .chip{display:inline-flex;align-items:center;min-height:26px;padding:4px 9px;border-radius:999px;background:#F6F5F1;color:var(--muted);font-size:.76rem}
+    .badge{background:rgba(122,158,126,.15);color:var(--sage-dark)}
+    .card h2{margin:11px 0 5px;font-size:1.3rem}
+    .favorite{float:right;border:0;background:transparent;color:var(--terra-dark);font-size:1.35rem}
+    .empty,.panel{padding:22px;border:1px solid var(--line);border-radius:var(--radius);background:#fff;box-shadow:var(--shadow)}
+    .empty{text-align:center}
+    .detail-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(280px,.9fr);overflow:hidden;margin-bottom:20px;border:1px solid var(--line);border-radius:22px;background:#fff;box-shadow:var(--shadow)}
+    .detail-copy{padding:26px}
+    .detail-title{margin:5px 0 16px;font-size:clamp(2rem,6vw,3.2rem);line-height:1}
+    .detail-layout{display:grid;grid-template-columns:minmax(260px,.9fr) minmax(0,1.4fr);gap:18px}
+    .ingredient-section+ .ingredient-section{margin-top:18px}
+    .ingredient-section h3{color:var(--sage-dark);font-family:inherit;font-size:.78rem;letter-spacing:.08em;text-transform:uppercase}
+    .ingredient{display:grid;grid-template-columns:72px minmax(0,1fr);gap:10px;padding:9px 0;border-bottom:1px solid #F0EEE8}
+    .amount{color:var(--terra-dark);font-weight:800;text-align:right}
+    .steps{display:grid;gap:9px;padding:0;list-style:none}
+    .step{display:grid;grid-template-columns:24px minmax(0,1fr);gap:10px;padding:13px;border:1px solid #EEEAE2;border-radius:13px;background:#FCFBF8}
+    .step.done{opacity:.6;background:rgba(122,158,126,.10)}
+    .week-list{display:grid;gap:12px}
+    .week-card{width:100%;padding:17px;border:1px solid var(--line);border-radius:15px;background:#fff;text-align:left;box-shadow:0 7px 18px rgba(44,44,44,.05)}
+    .day{padding:14px 0;border-top:1px solid #F0EEE8}
+    .day:first-child{border-top:0}
+    .meal{display:grid;grid-template-columns:110px minmax(0,1fr);gap:8px;padding:5px 0}
+    .meal button{padding:0;border:0;background:transparent;color:var(--terra-dark);font-weight:700;text-align:left}
+    .import-card{max-width:620px;margin:7vh auto 0;padding:24px;border:1px solid var(--line);border-radius:22px;background:#fff;box-shadow:var(--shadow);text-align:center}
+    .import-card img{width:92px;height:92px;border-radius:22px}
+    .file-label{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 16px;border-radius:12px;background:var(--terra);color:#fff;font-weight:800}
+    .file-input{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}
+    .status{margin-top:10px;font-size:.84rem;color:var(--muted)}
+    .back{padding:0;border:0;background:transparent;color:var(--terra-dark);font-weight:800}
+    .actions{display:flex;flex-wrap:wrap;gap:9px;align-items:center}
+    .yield{display:flex;align-items:center;gap:8px;margin:15px 0;padding:10px;border-radius:12px;background:#F8F7F3}
+    .yield strong{margin-right:auto}
+    .yield button{width:36px;height:36px;border:1px solid var(--line);border-radius:9px;background:#fff}
+    @media(max-width:860px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.detail-head,.detail-layout{grid-template-columns:1fr}.detail-head .image{order:-1}}
+    @media(max-width:560px){
+      .header-inner,.page-shell{width:calc(100% - 24px)}
+      .header-inner{display:grid;grid-template-columns:1fr;gap:7px;padding:8px 0}
+      .brand{font-size:1.32rem}
+      .brand img{width:38px;height:38px}
+      .nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));width:100%;margin:0;gap:6px}
+      .nav button{min-width:0;padding:0 5px;font-size:.79rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+      .page-shell{padding-top:18px}
+      .hero{display:grid;gap:11px}
+      .grid{grid-template-columns:1fr;gap:14px}
+      .detail-copy,.panel{padding:18px}
+      .meal{grid-template-columns:92px minmax(0,1fr)}
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <button class="brand" type="button" data-action="gallery">
+        <img src="./icons/yumbook-192.png" alt="">
+        <span>YumBook</span>
+      </button>
+      <nav class="nav" aria-label="Hauptnavigation">
+        <button type="button" data-nav="gallery" data-action="gallery" class="is-active">Rezepte</button>
+        <button type="button" data-nav="weekplans" data-action="weekplans">Wochenpläne</button>
+        <button type="button" data-action="import">Daten</button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="app" class="page-shell"></main>
+  <input id="package-file" class="file-input" type="file" accept=".json,application/json">
+
+  <script>
+    const DB_NAME = 'yumbook-child';
+    const DB_VERSION = 1;
+    const STORE = 'packages';
+    const PACKAGE_KEY = 'current';
+
+    const state = {
+      data: null,
+      view: 'gallery',
+      query: '',
+      category: 'Alle',
+      currentRecipe: null,
+      currentYield: null,
+      currentWeekplan: null
+    };
+
+    const app = document.getElementById('app');
+    const fileInput = document.getElementById('package-file');
+
+    function esc(value) {
+      return String(value ?? '')
+        .replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')
+        .replace(/"/g,'&quot;').replace(/'/g,'&#039;');
+    }
+    function clean(value){ return String(value ?? '').trim(); }
+    function norm(value){ return clean(value).toLocaleLowerCase('de'); }
+    function num(value){
+      if(typeof value === 'number' && Number.isFinite(value)) return value;
+      const parsed = Number(clean(value).replace(',','.'));
+      return Number.isFinite(parsed) ? parsed : null;
+    }
+    function fmt(value){
+      if(!Number.isFinite(value)) return '';
+      return new Intl.NumberFormat('de-DE',{maximumFractionDigits:2}).format(value);
+    }
+    function mins(value){
+      const n=num(value);
+      if(n===null) return '–';
+      if(n<60) return `${fmt(n)} Min.`;
+      const h=Math.floor(n/60), r=n%60;
+      return r ? `${h} Std. ${r} Min.` : `${h} Std.`;
+    }
+    function safeUrl(value){ const u=clean(value); return /^https:\/\//i.test(u) ? u : ''; }
+    function emoji(category){
+      const c=norm(category);
+      if(c.includes('suppe')) return '🥣';
+      if(c.includes('back')) return '🥐';
+      if(c.includes('süß')) return '🍰';
+      if(c.includes('frühstück')) return '🥞';
+      if(c.includes('drink')) return '🥤';
+      return '🍲';
+    }
+
+    function openDb(){
+      return new Promise((resolve,reject)=>{
+        const req=indexedDB.open(DB_NAME,DB_VERSION);
+        req.onupgradeneeded=()=>{ if(!req.result.objectStoreNames.contains(STORE)) req.result.createObjectStore(STORE); };
+        req.onsuccess=()=>resolve(req.result);
+        req.onerror=()=>reject(req.error);
+      });
+    }
+    async function dbGet(){
+      const db=await openDb();
+      return new Promise((resolve,reject)=>{
+        const tx=db.transaction(STORE,'readonly');
+        const req=tx.objectStore(STORE).get(PACKAGE_KEY);
+        req.onsuccess=()=>resolve(req.result || null);
+        req.onerror=()=>reject(req.error);
+      });
+    }
+    async function dbPut(data){
+      const db=await openDb();
+      return new Promise((resolve,reject)=>{
+        const tx=db.transaction(STORE,'readwrite');
+        tx.objectStore(STORE).put(data,PACKAGE_KEY);
+        tx.oncomplete=()=>resolve();
+        tx.onerror=()=>reject(tx.error);
+      });
+    }
+
+    function favorites(){
+      try { return new Set(JSON.parse(localStorage.getItem('yumbook-child-favorites') || '[]')); }
+      catch(e){ return new Set(); }
+    }
+    function saveFavorites(set){
+      localStorage.setItem('yumbook-child-favorites',JSON.stringify([...set]));
+    }
+    function isFavorite(recipe){
+      const set=favorites();
+      return set.size ? set.has(recipe.id) : Boolean(recipe.isFavorite);
+    }
+    function toggleFavorite(recipeId){
+      const set=favorites();
+      if(!set.size && state.data){
+        state.data.recipes.filter(r=>r.isFavorite).forEach(r=>set.add(r.id));
+      }
+      if(set.has(recipeId)) set.delete(recipeId); else set.add(recipeId);
+      saveFavorites(set);
+      if(state.currentRecipe && state.currentRecipe.id===recipeId) renderRecipe();
+      else renderGallery();
+    }
+
+    function savedSteps(id){
+      try { return JSON.parse(localStorage.getItem(`yumbook-child-steps-${id}`) || '{}'); }
+      catch(e){ return {}; }
+    }
+    function setStep(id,index,checked){
+      const data=savedSteps(id); data[index]=checked;
+      localStorage.setItem(`yumbook-child-steps-${id}`,JSON.stringify(data));
+    }
+
+    function updateNav(active){
+      document.querySelectorAll('[data-nav]').forEach(btn=>btn.classList.toggle('is-active',btn.dataset.nav===active));
+    }
+
+    function categories(){
+      const values=[...new Set((state.data?.recipes||[]).map(r=>clean(r.category)).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'de'));
+      return ['Alle','★ Favoriten',...values];
+    }
+    function filteredRecipes(){
+      const q=norm(state.query);
+      return (state.data?.recipes||[]).filter(recipe=>{
+        const cat=state.category==='Alle' || state.category==='★ Favoriten' || recipe.category===state.category;
+        const fav=state.category!=='★ Favoriten' || isFavorite(recipe);
+        const hay=[recipe.name,recipe.category,recipe.tags,recipe.ingredientSearch].map(norm).join(' ');
+        return cat && fav && (!q || hay.includes(q));
+      });
+    }
+    function image(recipe, extra=''){
+      const url=safeUrl(recipe.photoUrl);
+      return `<div class="image ${extra}"><span>${emoji(recipe.category)}</span>${url?`<img src="${esc(url)}" alt="${esc(recipe.name)}" onerror="this.remove()">`:''}</div>`;
+    }
+    function yieldText(recipe,value=null){
+      const amount=value===null ? recipe.yieldAmount : value;
+      return [typeof amount==='number'?fmt(amount):clean(amount),clean(recipe.yieldUnit)].filter(Boolean).join(' ');
+    }
+
+    function renderNoData(){
+      updateNav('');
+      app.innerHTML=`
+        <section class="import-card">
+          <img src="./icons/yumbook-192.png" alt="YumBook">
+          <p class="eyebrow" style="margin-top:16px">Kindermodus</p>
+          <h1>YumBook</h1>
+          <p class="muted">Hier wird kein Google-Konto und kein Apps Script geladen.</p>
+          <label class="file-label" for="package-file">Kinderpaket importieren</label>
+          <p class="status">Die JSON-Datei wird nur auf diesem Gerät gespeichert.</p>
+        </section>`;
+    }
+
+    function renderGallery(){
+      if(!state.data) return renderNoData();
+      state.view='gallery'; state.currentRecipe=null; updateNav('gallery');
+      const list=filteredRecipes();
+      app.innerHTML=`
+        <section>
+          <div class="hero">
+            <div>
+              <p class="eyebrow">Kindermodus · lokal gespeichert</p>
+              <h1>Was kochen wir?</h1>
+              <p class="muted" style="margin:0">${state.data.recipes.length} Rezepte · Stand ${esc(formatExportDate(state.data.exportedAt))}</p>
+            </div>
+            <button class="button button-secondary" type="button" data-action="import">Daten aktualisieren</button>
+          </div>
+          <div class="toolbar">
+            <input id="search" class="search" type="search" value="${esc(state.query)}" placeholder="Name, Zutat oder Tag suchen" autocomplete="off">
+            <div class="filters">
+              ${categories().map(c=>`<button class="filter ${c===state.category?'is-active':''}" type="button" data-action="filter" data-category="${esc(c)}">${esc(c)}</button>`).join('')}
+            </div>
+          </div>
+          <div id="results">${galleryResults(list)}</div>
+        </section>`;
+
+      const search=document.getElementById('search');
+      search.addEventListener('input',e=>{
+        state.query=e.target.value;
+        document.getElementById('results').innerHTML=galleryResults(filteredRecipes());
+      });
+    }
+
+    function galleryResults(list){
+      if(!list.length) return `<div class="empty"><h2>Kein passendes Rezept</h2><p class="muted">Suchbegriff oder Filter ändern.</p></div>`;
+      return `<div class="grid">${list.map(recipe=>`
+        <article class="card" style="position:relative">
+          <button class="favorite" style="position:absolute;z-index:3;right:12px;top:12px;width:42px;height:42px;border:1px solid rgba(255,255,255,.8);border-radius:50%;background:rgba(255,255,255,.94);box-shadow:0 4px 12px rgba(44,44,44,.12)" type="button" data-action="favorite" data-id="${esc(recipe.id)}" aria-label="Favorit">${isFavorite(recipe)?'★':'☆'}</button>
+          <button class="card-btn" type="button" data-action="recipe" data-id="${esc(recipe.id)}">
+            ${image(recipe)}
+            <div class="content">
+              <div class="meta">
+                ${recipe.category?`<span class="chip badge">${esc(recipe.category)}</span>`:''}
+                ${num(recipe.totalMinutes)!==null?`<span class="chip">◷ ${esc(mins(recipe.totalMinutes))}</span>`:''}
+              </div>
+              <h2>${esc(recipe.name)}</h2>
+              <p class="muted" style="margin:0">${esc(yieldText(recipe))}</p>
+            </div>
+          </button>
+        </article>`).join('')}</div>`;
+    }
+
+    function openRecipe(id){
+      const recipe=(state.data?.recipes||[]).find(r=>r.id===id);
+      if(!recipe) return;
+      state.currentRecipe=recipe;
+      state.currentYield=num(recipe.yieldAmount);
+      renderRecipe();
+    }
+
+    function ingredientGroups(recipe){
+      const map=new Map();
+      (recipe.ingredients||[]).forEach(item=>{
+        const section=clean(item.section)||'Zutaten';
+        if(!map.has(section)) map.set(section,[]);
+        map.get(section).push(item);
+      });
+      return [...map.entries()];
+    }
+    function amount(value,factor){
+      const t=clean(value);
+      if(!t || factor===1) return t;
+      const n=num(t); if(n!==null) return fmt(n*factor);
+      const f=t.match(/^(\d+)\s*\/\s*(\d+)$/);
+      if(f) return fmt((Number(f[1])/Number(f[2]))*factor);
+      return t;
+    }
+
+    function renderRecipe(){
+      const r=state.currentRecipe; if(!r) return renderGallery();
+      updateNav('gallery'); state.view='recipe';
+      const base=num(r.yieldAmount), current=state.currentYield===null?base:state.currentYield, factor=base&&current?current/base:1;
+      const steps=savedSteps(r.id);
+      app.innerHTML=`
+        <section>
+          <div class="detail-head">
+            <div class="detail-copy">
+              <div class="actions" style="justify-content:space-between">
+                <button class="back" type="button" data-action="gallery">← Rezepte</button>
+                <button class="button button-secondary" type="button" data-action="favorite" data-id="${esc(r.id)}">${isFavorite(r)?'★ Favorit':'☆ Favorit'}</button>
+              </div>
+              <p class="eyebrow" style="margin-top:20px">${esc(r.category||'Rezept')}</p>
+              <h1 class="detail-title">${esc(r.name)}</h1>
+              <div class="meta">
+                ${r.tags?`<span class="chip badge">${esc(r.tags)}</span>`:''}
+                ${num(r.totalMinutes)!==null?`<span class="chip">Gesamt: ${esc(mins(r.totalMinutes))}</span>`:''}
+              </div>
+            </div>
+            ${image(r)}
+          </div>
+          <div class="detail-layout">
+            <aside class="panel">
+              <h2>Zutaten</h2>
+              ${base?`<div class="yield"><strong>${esc(yieldText(r,current))}</strong><button type="button" data-action="yield" data-delta="-1">−</button><button type="button" data-action="yield" data-delta="1">+</button></div>`:''}
+              ${ingredientGroups(r).map(([section,items])=>`
+                <section class="ingredient-section">
+                  <h3>${esc(section)}</h3>
+                  ${items.map(item=>`<div class="ingredient"><span class="amount">${esc(amount(item.amount,factor))} ${esc(item.unit||'')}</span><span>${esc(item.name)}${item.optional?' · optional':''}${item.note?`<small class="muted" style="display:block">${esc(item.note)}</small>`:''}</span></div>`).join('')}
+                </section>`).join('')}
+            </aside>
+            <section class="panel">
+              <h2>Zubereitung</h2>
+              <ol class="steps">
+                ${(r.steps||[]).map((step,i)=>`<li class="step ${steps[i]?'done':''}"><input type="checkbox" data-action="step" data-index="${i}" ${steps[i]?'checked':''}><span><strong>${i+1}.</strong> ${esc(step.text)}</span></li>`).join('')}
+              </ol>
+              ${(r.notes||r.source)?`<p class="muted">${r.notes?esc(r.notes):''}${r.notes&&r.source?'<br>':''}${r.source?`Quelle: ${esc(r.source)}`:''}</p>`:''}
+            </section>
+          </div>
+        </section>`;
+    }
+
+    function renderWeekplans(){
+      if(!state.data) return renderNoData();
+      state.view='weekplans'; state.currentWeekplan=null; updateNav('weekplans');
+      const plans=state.data.weekplans||[];
+      app.innerHTML=`
+        <section>
+          <div class="hero"><div><p class="eyebrow">Kindermodus</p><h1>Wochenpläne</h1></div></div>
+          ${plans.length?`<div class="week-list">${plans.map(p=>`<button class="week-card" type="button" data-action="week" data-id="${esc(p.id)}"><p class="eyebrow">Start: ${esc(formatDate(p.startDate))}</p><h2>${esc(p.name||'Wochenplan')}</h2></button>`).join('')}</div>`:`<div class="empty"><h2>Noch kein Wochenplan</h2></div>`}
+        </section>`;
+    }
+
+    function renderWeekplan(id){
+      const p=(state.data?.weekplans||[]).find(x=>x.id===id); if(!p) return renderWeekplans();
+      state.currentWeekplan=p; updateNav('weekplans');
+      const recipeMap=new Map((state.data.recipes||[]).map(r=>[r.id,r]));
+      app.innerHTML=`
+        <section class="panel">
+          <button class="back" type="button" data-action="weekplans">← Wochenpläne</button>
+          <p class="eyebrow" style="margin-top:20px">Start: ${esc(formatDate(p.startDate))}</p>
+          <h1>${esc(p.name||'Wochenplan')}</h1>
+          ${(p.entries||[]).map(day=>`
+            <div class="day">
+              <h2>${esc(day.day)}</h2>
+              ${[['breakfast','Frühstück'],['lunch','Mittagessen'],['dinner','Abendessen']].map(([key,label])=>{
+                const rid=clean(day[key]), recipe=recipeMap.get(rid);
+                return `<div class="meal"><strong>${label}</strong>${recipe?`<button type="button" data-action="recipe" data-id="${esc(recipe.id)}">${esc(recipe.name)} →</button>`:`<span class="muted">—</span>`}</div>`;
+              }).join('')}
+            </div>`).join('')}
+        </section>`;
+    }
+
+    function formatDate(value){
+      const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(clean(value));
+      return m?`${m[3]}.${m[2]}.${m[1]}`:'–';
+    }
+    function formatExportDate(value){
+      if(!value) return 'unbekannt';
+      try{return new Intl.DateTimeFormat('de-DE',{dateStyle:'medium',timeStyle:'short'}).format(new Date(value));}
+      catch(e){return clean(value);}
+    }
+
+    async function importFile(file){
+      const text=await file.text();
+      const data=JSON.parse(text);
+      if(data?.schema!=='yumbook-child-package' || !Array.isArray(data.recipes)){
+        throw new Error('Das ist kein gültiges YumBook-Kinderpaket.');
+      }
+      data.weekplans=Array.isArray(data.weekplans)?data.weekplans:[];
+      await dbPut(data);
+      state.data=data;
+      state.query='';
+      state.category='Alle';
+      renderGallery();
+    }
+
+    document.addEventListener('click',e=>{
+      const t=e.target.closest('[data-action]'); if(!t) return;
+      const a=t.dataset.action;
+      if(a==='gallery') renderGallery();
+      if(a==='weekplans') renderWeekplans();
+      if(a==='import') fileInput.click();
+      if(a==='filter'){state.category=t.dataset.category||'Alle';renderGallery();}
+      if(a==='recipe') openRecipe(t.dataset.id);
+      if(a==='favorite'){e.preventDefault();e.stopPropagation();toggleFavorite(t.dataset.id);}
+      if(a==='yield' && state.currentRecipe){
+        const base=num(state.currentRecipe.yieldAmount); if(!base) return;
+        const current=state.currentYield===null?base:state.currentYield;
+        state.currentYield=Math.max(1,current+Number(t.dataset.delta||0)); renderRecipe();
+      }
+      if(a==='week') renderWeekplan(t.dataset.id);
+    });
+
+    document.addEventListener('change',e=>{
+      if(e.target===fileInput && fileInput.files?.[0]){
+        importFile(fileInput.files[0]).catch(err=>alert(err.message||'Import fehlgeschlagen.'));
+        fileInput.value='';
+      }
+      if(e.target.dataset.action==='step' && state.currentRecipe){
+        const i=Number(e.target.dataset.index);
+        setStep(state.currentRecipe.id,i,e.target.checked);
+        e.target.closest('.step')?.classList.toggle('done',e.target.checked);
+      }
+    });
+
+    async function start(){
+      try{
+        state.data=await dbGet();
+        if(state.data) renderGallery(); else renderNoData();
+      }catch(e){
+        renderNoData();
+      }
+      if('serviceWorker' in navigator){
+        navigator.serviceWorker.register('./sw.js',{scope:'./'}).catch(()=>{});
+      }
+    }
+    start();
+  </script>
+</body>
+</html>
