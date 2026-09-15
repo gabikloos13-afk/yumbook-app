@@ -1,4 +1,4 @@
-const CACHE = 'yumbook-shell-v1';
+const CACHE = 'yumbook-pwa-v2';
 const SHELL = [
   './',
   './index.html',
@@ -27,22 +27,22 @@ self.addEventListener('activate', event => {
 });
 
 self.addEventListener('fetch', event => {
-  const url = new URL(event.request.url);
+  const requestUrl = new URL(event.request.url);
 
-  if (url.origin !== self.location.origin) {
-    return;
-  }
+  // Nur die GitHub-Pages-Hülle cachen. Apps Script bleibt immer online/frisch.
+  if (requestUrl.origin !== self.location.origin) return;
 
   event.respondWith(
-    caches.match(event.request).then(cached => {
-      if (cached) return cached;
-
-      return fetch(event.request).catch(() => {
-        if (event.request.mode === 'navigate') {
-          return caches.match('./offline.html');
-        }
-        throw new Error('Offline');
-      });
-    })
+    fetch(event.request)
+      .then(response => {
+        const copy = response.clone();
+        caches.open(CACHE).then(cache => cache.put(event.request, copy));
+        return response;
+      })
+      .catch(() =>
+        caches.match(event.request).then(cached =>
+          cached || (event.request.mode === 'navigate' ? caches.match('./offline.html') : Response.error())
+        )
+      )
   );
 });

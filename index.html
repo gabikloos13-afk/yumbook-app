@@ -4,8 +4,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#F8F4EB">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="YumBook">
   <meta name="description" content="YumBook – das digitale Familienkochbuch von Familie Kloos.">
-
   <title>YumBook</title>
 
   <link rel="manifest" href="./manifest.webmanifest">
@@ -17,65 +20,53 @@
     :root {
       --cream: #F8F4EB;
       --ink: #344332;
-      --sage: #AAB39B;
-      --line: rgba(52, 67, 50, 0.14);
     }
-
     * { box-sizing: border-box; }
-
     html, body {
       width: 100%;
       height: 100%;
       margin: 0;
       background: var(--cream);
     }
-
     body {
       overflow: hidden;
       font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
     }
-
     .app-shell {
       position: fixed;
       inset: 0;
-      display: grid;
       background: var(--cream);
     }
-
     .loading {
       position: absolute;
       inset: 0;
-      z-index: 0;
       display: grid;
       place-items: center;
       padding: 24px;
       color: var(--ink);
       text-align: center;
     }
-
     .loading img {
-      width: 112px;
-      height: 112px;
+      width: 108px;
+      height: 108px;
       margin-bottom: 14px;
-      border-radius: 24px;
-      box-shadow: 0 10px 28px rgba(52, 67, 50, 0.10);
+      border-radius: 26px;
+      box-shadow: 0 10px 28px rgba(52,67,50,.10);
     }
-
     .loading strong {
       display: block;
       font-size: 1.1rem;
     }
-
     .loading span {
       display: block;
       margin-top: 5px;
       opacity: .68;
       font-size: .86rem;
     }
-
     iframe {
       position: relative;
       z-index: 1;
+      display: block;
       width: 100%;
       height: 100%;
       border: 0;
@@ -83,7 +74,6 @@
     }
   </style>
 </head>
-
 <body>
   <main class="app-shell">
     <div class="loading" aria-hidden="true">
@@ -105,9 +95,7 @@
   <script>
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', () => {
-        navigator.serviceWorker.register('./sw.js').catch(() => {
-          // Die App funktioniert auch ohne Service Worker.
-        });
+        navigator.serviceWorker.register('./sw.js', { scope: './' }).catch(() => {});
       });
     }
   </script>
