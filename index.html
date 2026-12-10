@@ -98,6 +98,9 @@
     const appUrl = new URL(frame.dataset.src);
     if (new URLSearchParams(window.location.search).get('view') === 'wochenplan') {
       appUrl.searchParams.set('view', 'wochenplan');
+      document.title = 'Unser Essensplan';
+      frame.title = 'Unser Essensplan';
+      document.querySelector('.loading strong').textContent = 'Unser Essensplan';
     }
     frame.src = appUrl.href;
 
