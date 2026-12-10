@@ -85,7 +85,8 @@
     </div>
 
     <iframe
-      src="https://script.google.com/macros/s/AKfycbyw9I0LzMOHqExAZO3JyYZChuv3ysHMjP8yYmmhg51eX_Hb6fq3dL__jW3Byq5LaiPL/exec"
+      id="yumbook-frame"
+      data-src="https://script.google.com/macros/s/AKfycbyw9I0LzMOHqExAZO3JyYZChuv3ysHMjP8yYmmhg51eX_Hb6fq3dL__jW3Byq5LaiPL/exec"
       title="YumBook"
       allow="clipboard-read; clipboard-write"
       referrerpolicy="strict-origin-when-cross-origin">
@@ -93,6 +94,13 @@
   </main>
 
   <script>
+    const frame = document.getElementById('yumbook-frame');
+    const appUrl = new URL(frame.dataset.src);
+    if (new URLSearchParams(window.location.search).get('view') === 'wochenplan') {
+      appUrl.searchParams.set('view', 'wochenplan');
+    }
+    frame.src = appUrl.href;
+
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', () => {
         navigator.serviceWorker.register('./sw.js', { scope: './' }).catch(() => {});
